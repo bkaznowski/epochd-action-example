@@ -1,3 +1,3 @@
-module github.com/bkaznowski/epochd-action-test
+module example.com/time-bombs
 
 go 1.26

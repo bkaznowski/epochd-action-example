@@ -1,3 +1,5 @@
+# Tests the action itself, and is green if it gives the right answer for each folder. Your
+# project does not need this one: copy time-bombs.yml.
 name: Check
 on:
   push:

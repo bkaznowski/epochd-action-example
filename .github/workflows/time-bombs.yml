@@ -1,4 +1,4 @@
-# The workflow from epochd's README, without the nightly schedule. Meant to fail: see README.md.
+# Fails on purpose: this project has a time bomb in near/. See README.md.
 name: Time bombs
 on:
   push:
