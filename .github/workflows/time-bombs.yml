@@ -1,0 +1,19 @@
+# The workflow from epochd's README, without the nightly schedule. Meant to fail: see README.md.
+name: Time bombs
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+      - uses: bkaznowski/epochd@v0.21.0
+        with:
+          command: go test ./...
+          within: 2y   # later failures are only warnings

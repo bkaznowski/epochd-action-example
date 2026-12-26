@@ -1,0 +1,38 @@
+name: Check
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: clean, command: go test ./clean, within: 2y, found: "false", outcome: success}
+          - {name: near, command: go test ./near, within: 2y, found: "true", outcome: failure}
+          - {name: far within 2y, command: go test ./far, within: 2y, found: "true", outcome: success}
+          - {name: far without a limit, command: go test ./far, within: "", found: "true", outcome: failure}
+          - {name: python, command: python3 -m unittest discover -s python, within: 2y, found: "true", outcome: failure}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+      - id: scan
+        continue-on-error: true
+        uses: bkaznowski/epochd@v0.21.0
+        with:
+          command: ${{ matrix.command }}
+          within: ${{ matrix.within }}
+      - name: Compare with what was expected
+        env:
+          GOT: found=${{ steps.scan.outputs.found }} outcome=${{ steps.scan.outcome }}
+          WANT: found=${{ matrix.found }} outcome=${{ matrix.outcome }}
+        run: |
+          echo "got:  $GOT"
+          echo "want: $WANT"
+          [ "$GOT" = "$WANT" ]
