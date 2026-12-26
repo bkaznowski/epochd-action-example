@@ -24,7 +24,7 @@ jobs:
           go-version: stable
       - id: scan
         continue-on-error: true
-        uses: bkaznowski/epochd@v0.21.0
+        uses: bkaznowski/epochd@v0.22.0
         with:
           command: ${{ matrix.command }}
           within: ${{ matrix.within }}
